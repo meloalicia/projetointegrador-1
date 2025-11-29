@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fornecedores</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="canonical" href="https://getbootstrap.com/docs/5.3/components/alerts/">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="/static/base.css" rel="stylesheet">
+</head>
+<body>
+
+  {% include 'menu_app.html' %}
+
+  <div class="alert alert-warning d-none d-flex justify-content-between align-items-center" id="alerta" role="alert">
+    <span id="alertaMensagem"></span>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+
+  <!-- Formulário de Fornecedor -->
+  <div class="container">
+    <!-- Formulario de Fornecedor  -->
+    <div class="title-section">
+      <h3 class="mb-4 text-left">Gestão de fornecedores</h3>
+      <form name="formFornecedor" id="formFornecedor">
+        <input type="hidden" id="idfornecedor" name="idfornecedor">
+        <div class="row">
+          <div class="mb-3">
+            <label for="nome" class="form-label">Nome:</label>
+            <input type="text" class="form-control" id="nome" name="nome" placeholder="Ex. Loja da beleza">
+          </div>
+        </div>
+        <div class="row">
+          <div class="mb-3">
+            <label for="email" class="form-label">E-mail:</label>
+            <input type="email" class="form-control" id="email" name="email" placeholder="Ex. contato@loja.com">
+          </div>
+        </div>
+        <div class="row">
+          <div class="mb-3">
+            <label for="telefone" class="form-label">telefone:</label>
+            <input type="text" class="form-control" id="telefone" name="telefone" placeholder="">
+          </div>
+        </div>
+        <div class="row">
+          <div class="mb-3 text-end">
+            <button type="submit" class="btn btn-primary">Salvar</button>
+            <button type="reset" class="btn btn-secondary">Cancelar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+    
+    <!-- Tabela de Produtos -->
+    <div class="table-section">
+      <div class="row">
+        <h3 class="mb-4">Lista de fornecedores</h3>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped align-middle">
+            <thead class="table-light">
+              <tr>
+                <th style="width: 100px;">#</th>
+                <th>Nome</th>
+                <th class="text-center" style="width: 200px;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="listaFornecedor"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>      
+  </div>
+  <script type="text/javascript" >
+
+    const API_URL = "/fornecedor/";
+    const form = document.getElementById('formFornecedor');
+    const lista = document.getElementById('listaFornecedor');
+
+    function exibirMensagem(mensagem){
+
+      const alertaComponente = document.getElementById("alerta")
+      const alertaMensagem = document.getElementById("alertaMensagem")
+      alertaMensagem.innerHTML = mensagem;
+      alertaComponente.classList.remove('d-none', 'fade-out');
+      alertaComponente.classList.add('fade-in');
+
+      // Fecha automaticamente
+      setTimeout(() => {
+        alertaComponente.classList.remove('fade-in');
+        alertaComponente.classList.add('fade-out');
+
+        // Espera o fim da animação antes de esconder
+        setTimeout(() => {
+          alertaComponente.classList.add('d-none');
+        }, 500); // mesmo tempo da transição no CSS
+      }, 4000);      
+
+      // Impede o Bootstrap de remover o alerta do DOM
+      alertaComponente.addEventListener('close.bs.alert', event => {
+        event.preventDefault();
+        alertaComponente.classList.add('d-none');
+      });
+    }
+
+    async function CarregarFornecedores(){
+
+      // carregando tabela
+      const resposta = await fetch(API_URL + 'fornecedores');
+      const retorno = await resposta.json();
+      const fornecedores = retorno.dados;      
+
+      if(fornecedores){
+          lista.innerHTML = "";
+          fornecedores.forEach(fornecedor => {
+              lista.innerHTML += `
+                    <tr>
+                      <th>${fornecedor.id}</th>
+                      <th>${fornecedor.nome}</th>
+                      <th>
+                        <button class="btn btn-sm btn-warning"  onclick="editar(${fornecedor.id})">Editar</button>
+                        <button class="btn btn-sm btn-danger" onclick="excluir(${fornecedor.id})">Excluir</button>                      </th>
+                    </tr>
+                  `;
+          });
+      }else {
+        lista.innerHTML = ``;
+        exibirMensagem(retorno.mensagem);
+      }
+      
+    }
+
+    form.onreset = async (e) => {
+      e.preventDefault();
+      document.getElementById("idfornecedor").value = "";
+      document.getElementById("nome").value = "";
+      document.getElementById("telefone").value = "";
+      document.getElementById("email").value = "";
+      CarregarFornecedores();
+    }
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+
+      const id = document.getElementById("idfornecedor").value;
+      const nome = document.getElementById("nome").value;
+      const telefone = document.getElementById("telefone").value;
+      const email = document.getElementById("email").value;
+      const metodo = id ? 'PUT' : 'POST';
+      
+      const resposta = await fetch(API_URL + 'fornecedor', {
+        method: metodo,
+        headers:{"Content-type":"application/json"},
+        body:JSON.stringify({id, nome, telefone, email})
+      });
+      
+      const retorno = await resposta.json();
+      exibirMensagem(retorno.mensagem);
+
+      form.reset();
+      document.getElementById('idfornecedor').value = "";
+
+      CarregarFornecedores();
+    }
+
+    async function editar(id){
+      const resposta = await fetch(API_URL + 'fornecedor/' + id);
+      const retorno = await resposta.json();
+      const fornecedor = retorno.dados;
+      const mensagem = retorno.Mensagem;
+      if(fornecedor){
+        document.getElementById('idfornecedor').value = fornecedor.id;
+        document.getElementById('nome').value = fornecedor.nome;
+        document.getElementById('telefone').value = fornecedor.telefone;
+        document.getElementById('email').value = fornecedor.email;
+      }
+    }
+
+    async function excluir(id) {
+      if(confirm("Deseja realmente excluir o fornecedor #" + id+ "?")){
+        const resposta = await fetch(API_URL + 'fornecedor/' + id,{
+          method: "DELETE"
+        });
+        
+        const retorno = await resposta.json();
+        exibirMensagem(retorno.mensagem);
+        CarregarFornecedores();
+      }
+      
+    }
+
+    CarregarFornecedores();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

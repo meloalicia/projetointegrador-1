@@ -1,0 +1,48 @@
+<header>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="{{url_for('home')}}">Clínica Aura Estética</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      {% if session.get('app_login_realizado') == True %}
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNavDropdown">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="{{url_for('home')}}">Principal</a>
+          </li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page"
+              href="{{url_for('categoria_routes.rota_pagina_categoria')}}">Categoria</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page"
+              href="{{url_for('fornecedor_routes.rota_pagina_fornecedor')}}">Fornecedor</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page"
+              href="{{url_for('usuario_routes.rota_pagina_usuario')}}">Usuário</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page"
+              href="{{url_for('produto_routes.rota_pagina_produto')}}">Produto</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page"
+              href="{{url_for('lote_routes.rota_pagina_lote')}}">Lotes</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page"
+              href="{{url_for('movimentacao_routes.rota_pagina_movimentacao')}}">Movimentação</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              {{session.get('usuario')}}
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{{url_for('usuario_routes.rota_usuario_logoff')}}">Sair</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      {% else %}
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNavDropdown">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page"
+              href="{{url_for('usuario_routes.rota_usuario_login_get')}}">Acessar área restrita</a>
+          </li>
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+  </nav>
+</header>
