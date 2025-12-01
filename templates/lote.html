@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,8 +8,10 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="canonical" href="https://getbootstrap.com/docs/5.3/components/alerts/">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link href="/static/base.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+
 </head>
+
 <body>
 
   {% include 'menu_app.html' %}
@@ -28,33 +31,33 @@
         <div class="row">
           <div class="mb-3">
             <label for="idproduto" class="form-label">Produto:</label>
-            <select class="form-select form-select-sm" id="idproduto" name="idproduto" required ></select>
+            <select class="form-select form-select-sm" id="idproduto" name="idproduto" required></select>
           </div>
         </div>
         <div class="row">
           <div class="mb-3">
             <label for="idfornecedor" class="form-label">Fornecedor:</label>
-            <select class="form-select form-select-sm" id="idfornecedor" name="idfornecedor" required ></select>
+            <select class="form-select form-select-sm" id="idfornecedor" name="idfornecedor" required></select>
           </div>
         </div>
         <div class="row">
           <div class="col mb-3">
             <label for="dataCadastro" class="form-label">Dt. Cadastro:</label>
-            <input type="date" class="form-control" id="dataCadastro" name="dataCadastro" placeholder="" required >
+            <input type="date" class="form-control" id="dataCadastro" name="dataCadastro" placeholder="" required>
           </div>
           <div class="col mb-3">
             <label for="dataValidade" class="form-label">Dt. Validade:</label>
-            <input type="date" class="form-control" id="dataValidade" name="dataValidade" placeholder="" required >
+            <input type="date" class="form-control" id="dataValidade" name="dataValidade" placeholder="" required>
           </div>
         </div>
         <div class="row">
           <div class="col mb-3">
             <label for="numero" class="form-label">Num. Lote:</label>
-            <input type="text" class="form-control" id="numero" name="numero" placeholder="" required >
+            <input type="text" class="form-control" id="numero" name="numero" placeholder="" required>
           </div>
           <div class="col mb-3">
             <label for="quantidade" class="form-label">Quantidade:</label>
-            <input type="number" min="0" max="1000" step="1" class="form-control" id="quantidade" name="numquantidadeero" placeholder="" required >
+            <input type="number" min="0" max="1000" step="1" class="form-control" id="quantidade" name="numquantidadeero" placeholder="" required>
           </div>
         </div>
         <div class="row">
@@ -65,7 +68,7 @@
         </div>
       </form>
     </div>
-    
+
     <!-- Tabela de Produtos -->
     <div class="table-section">
       <div class="row">
@@ -86,15 +89,15 @@
           </table>
         </div>
       </div>
-    </div>      
+    </div>
   </div>
-  <script type="text/javascript" >
+  <script type="text/javascript">
 
     const API_URL = "/lote/";
     const form = document.getElementById('formLote');
     const lista = document.getElementById('listaLote');
 
-    function exibirMensagem(mensagem){
+    function exibirMensagem(mensagem) {
 
       const alertaComponente = document.getElementById("alerta")
       const alertaMensagem = document.getElementById("alertaMensagem")
@@ -111,7 +114,7 @@
         setTimeout(() => {
           alertaComponente.classList.add('d-none');
         }, 500); // mesmo tempo da transição no CSS
-      }, 4000);      
+      }, 4000);
 
       // Impede o Bootstrap de remover o alerta do DOM
       alertaComponente.addEventListener('close.bs.alert', event => {
@@ -120,17 +123,17 @@
       });
     }
 
-    async function CarregarLotes(){
+    async function CarregarLotes() {
 
       // carregando tabela
       const resposta = await fetch(API_URL + 'lotes');
       const retorno = await resposta.json();
-      const lotes = retorno.dados;      
+      const lotes = retorno.dados;
 
-      if(lotes){
-          lista.innerHTML = "";
-          lotes.forEach(lote => {
-              lista.innerHTML += `
+      if (lotes) {
+        lista.innerHTML = "";
+        lotes.forEach(lote => {
+          lista.innerHTML += `
                     <tr>
                       <th>${lote.id}</th>
                       <th>${lote.numero}</th>
@@ -142,53 +145,53 @@
                         <button class="btn btn-sm btn-danger" onclick="excluir(${lote.id})">Excluir</button>                      </th>
                     </tr>
                   `;
-          });
-      }else {
+        });
+      } else {
         lista.innerHTML = ``;
         exibirMensagem(retorno.mensagem);
       }
-      
+
     }
 
-    async function CarregarProdutos(){
+    async function CarregarProdutos() {
       // carregando tabela
       const resposta = await fetch('/produto/produtos');
       const retorno = await resposta.json();
-      const produtos = retorno.dados;      
+      const produtos = retorno.dados;
 
       listaProduto = document.getElementById('idproduto')
-      if(produtos){
-          listaProduto.innerHTML = `<option value="" disabled selected>Selecione um produto</option>`;
-          produtos.forEach(produto => {
-              listaProduto.innerHTML += `
+      if (produtos) {
+        listaProduto.innerHTML = `<option value="" disabled selected>Selecione um produto</option>`;
+        produtos.forEach(produto => {
+          listaProduto.innerHTML += `
                     <option value="${produto.id}">${produto.nome}</option>
                   `;
-          });
-      }else {
+        });
+      } else {
         listaProduto.innerHTML = "<option disabled>Nenhum produto encontrado</option>";
         exibirMensagem(retorno.mensagem);
-      }     
-    }    
+      }
+    }
 
-    async function CarregarFornecedores(){
+    async function CarregarFornecedores() {
       // carregando tabela
       const resposta = await fetch('/fornecedor/fornecedores');
       const retorno = await resposta.json();
-      const fornecedores = retorno.dados;      
+      const fornecedores = retorno.dados;
 
       listaFornecedor = document.getElementById('idfornecedor')
-      if(fornecedores){
-          listaFornecedor.innerHTML = `<option value="" disabled selected>Selecione um fornecedor</option>`;
-          fornecedores.forEach(fornecedor => {
-              listaFornecedor.innerHTML += `
+      if (fornecedores) {
+        listaFornecedor.innerHTML = `<option value="" disabled selected>Selecione um fornecedor</option>`;
+        fornecedores.forEach(fornecedor => {
+          listaFornecedor.innerHTML += `
                     <option value="${fornecedor.id}">${fornecedor.nome}</option>
                   `;
-          });
-      }else {
+        });
+      } else {
         listaFornecedor.innerHTML = "<option disabled>Nenhum fornecedor encontrado</option>";
         exibirMensagem(retorno.mensagem);
-      }     
-    }    
+      }
+    }
 
     form.onreset = async (e) => {
       e.preventDefault();
@@ -213,13 +216,13 @@
       const numero = document.getElementById("numero").value;
       const quantidade = document.getElementById("quantidade").value;
       const metodo = id ? 'PUT' : 'POST';
-      
+
       const resposta = await fetch(API_URL + 'lote', {
         method: metodo,
-        headers:{"Content-type":"application/json"},
-        body:JSON.stringify({id, idproduto, idfornecedor, dataCadastro, dataValidade, numero, quantidade})
+        headers: { "Content-type": "application/json" },
+        body: JSON.stringify({ id, idproduto, idfornecedor, dataCadastro, dataValidade, numero, quantidade })
       });
-      
+
       const retorno = await resposta.json();
       exibirMensagem(retorno.mensagem);
 
@@ -229,12 +232,12 @@
       CarregarLotes();
     }
 
-    async function editar(id){
+    async function editar(id) {
       const resposta = await fetch(API_URL + 'lote/' + id);
       const retorno = await resposta.json();
       const lote = retorno.dados;
       const mensagem = retorno.Mensagem;
-      if(lote){
+      if (lote) {
         document.getElementById('idlote').value = lote.id;
         document.getElementById('idproduto').value = lote.idproduto;
         document.getElementById('idfornecedor').value = lote.idfornecedor;
@@ -246,16 +249,16 @@
     }
 
     async function excluir(id) {
-      if(confirm("Deseja realmente excluir o lote #" + id+ "?")){
-        const resposta = await fetch(API_URL + 'lote/' + id,{
+      if (confirm("Deseja realmente excluir o lote #" + id + "?")) {
+        const resposta = await fetch(API_URL + 'lote/' + id, {
           method: "DELETE"
         });
-        
+
         const retorno = await resposta.json();
         exibirMensagem(retorno.mensagem);
         CarregarLotes();
       }
-      
+
     }
 
     CarregarLotes();
@@ -264,4 +267,5 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>
