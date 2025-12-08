@@ -1,113 +1,101 @@
- 🏥 Sistema de Gestão – Clínica Aura Estética
+# 🏥 Sistema de Gestão – Clínica Aura Estética
 
-Projeto Integrador desenvolvido no curso Programa Jovem Programador – SENAC.
+Projeto Integrador desenvolvido no curso **Programa Jovem Programador – SENAC**.
 
-Este projeto consiste em uma aplicação web para gestão administrativa de uma clínica estética, desenvolvida em Python utilizando o framework Flask, com foco no aprendizado de backend, organização de código e integração com banco de dados.
+Este projeto consiste em uma aplicação web para **gestão administrativa de uma clínica estética**, desenvolvida em **Python** utilizando o framework **Flask**, com foco no aprendizado de backend, organização de código e integração com banco de dados.
 
-- Funcionalidades
+---
 
-Cadastro e gerenciamento de Produtos
+## 📌 Funcionalidades
 
-Cadastro de Categorias
+- Cadastro e gerenciamento de **Produtos**
+- Cadastro de **Categorias**
+- Gestão de **Fornecedores**
+- Controle de **Usuários**
+- Gerenciamento de **Lotes** com validade
+- Registro de **Movimentações de estoque** (entrada, saída e transferência)
+- **Dashboard administrativo** para centralizar o acesso às funcionalidades
 
-Gestão de Fornecedores
+---
 
-Controle de Usuários
+## 🛠️ Tecnologias Utilizadas
 
-Gerenciamento de Lotes com validade
+- **Python**
+- **Flask**
+- **MySQL**
+- **MySQL Connector Python**
+- **Postman** (para teste das rotas)
+- **HTML5**
+- **CSS3**
+- **Bootstrap**
+- **VS Code**
 
-Registro de Movimentações de estoque (entrada, saída e transferência)
+---
 
-Dashboard administrativo para centralizar o acesso às funcionalidades
-
-- Tecnologias Utilizadas
-
-Python
-
-Flask
-
-MySQL
-
-Postman (para teste das rotas)
-
-HTML5 e CSS3
-
-Bootstrap (interface)
-
-VSCode
-
-🧠 Estrutura do Projeto
+## 🧠 Estrutura do Projeto
 
 O projeto foi organizado seguindo boas práticas de separação de responsabilidades:
 
+```text
 📁 projeto_integrador
- ├── 📁 models          # Modelos de dados
- ├── 📁 routes          # Definição das rotas
- ├── 📁 services        # Regras de negócio
- ├── 📁 templates       # Templates HTML
- ├── 📁 static          # Arquivos CSS
- ├── app.py             # Arquivo principal da aplicação
- ├── conn.py            # Conexão com o banco de dados
- └── script.sql         # Script do banco de dados
+├── 📁 models        # Modelos de dados
+├── 📁 routes        # Definição das rotas
+├── 📁 services      # Regras de negócio
+├── 📁 templates     # Templates HTML
+├── 📁 static        # Arquivos CSS
+├── app.py           # Arquivo principal da aplicação
+├── conn.py          # Conexão com o banco de dados
+├── script.sql       # Script do banco de dados
+└── requirements.txt
 
-- Rotas e Testes
+🔗 Rotas e Testes
 
-As rotas da aplicação foram testadas utilizando o Postman, facilitando a validação das requisições e respostas da API durante o desenvolvimento.
+As rotas da aplicação foram testadas utilizando o Postman, permitindo validar requisições, respostas e regras de negócio durante o desenvolvimento.
 
-- Banco de Dados
+💾 Banco de Dados
 
 O sistema utiliza MySQL para armazenar os dados da aplicação.
-O script para criação das tabelas está disponível no arquivo script.sql.
 
-- Como Executar o Projeto
+O script para criação das tabelas está disponível no arquivo script.sql
 
-Clone este repositório:
+A conexão com o banco é configurada no arquivo conn.py
 
+🚀 Como Executar o Projeto
+1️⃣ Clone o repositório
 git clone https://github.com/meloalicia/projetointegrador-1.git
 
+2️⃣ Acesse a pasta do projeto
+cd projetointegrador-1
 
-Crie e ative um ambiente virtual (opcional, mas recomendado):
-
+3️⃣ Crie e ative um ambiente virtual (opcional, mas recomendado)
 python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
 
 
-Instale as dependências:
+Linux / Mac
 
-pip install flask flask-cors mysql-connector-python
+source venv/bin/activate
 
 
-Configure o banco de dados no arquivo conn.py
+Windows
 
-Execute o projeto:
+venv\Scripts\activate
 
+4️⃣ Instale as dependências
+pip install -r requirements.txt
+
+
+💡 O Bootstrap é utilizado via CDN nos templates HTML, não sendo necessário instalar via pip.
+
+5️⃣ Configure o banco de dados
+
+Crie o banco de dados no MySQL
+
+Execute o arquivo script.sql
+
+Configure usuário, senha e banco no arquivo conn.py
+
+6️⃣ Execute a aplicação
 python app.py
 
-
-Acesse no navegador:
-
+7️⃣ Acesse no navegador
 http://localhost:5000
-
-- Contexto Acadêmico
-
-Este projeto foi desenvolvido como Projeto Integrador do curso
-Programa Jovem Programador – SENAC, com o objetivo de aplicar na prática os conhecimentos adquiridos durante a formação.
-
-- Aprendizados
-
-Desenvolvimento backend com Flask
-
-Organização de projetos em Python
-
-Criação e teste de APIs
-
-Integração com banco de dados MySQL
-
-Uso do Postman para testes de rotas
-
-Estruturação de aplicações web completas
-
-- Considerações Finais
-
-Este projeto representa um importante passo no processo de aprendizado em desenvolvimento web.
-Ainda há espaço para melhorias futuras, mas o foco principal foi consolidar os fundamentos e boas práticas.
